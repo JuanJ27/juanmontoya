@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+import ParticlesBackground from "../components/ParticlesBackground";
+import { projects } from "../data/projects";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Juan Montoya | Portafolio</title>
+    <meta
+      name="description"
+      content="Portafolio técnico de Juan Montoya con foco en Julia, machine learning y desarrollo web moderno."
+    />
+  </head>
+  <body>
+    <ParticlesBackground client:load />
+
+    <header class="site-header">
+      <span class="brand">juanmontoya.xyz</span>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main class="content" id="inicio">
+      <section class="hero">
+        <p class="eyebrow">Portafolio en construcción</p>
+        <h1>Hola caracola</h1>
+        <p>
+          Construyo este espacio con Astro + React para mostrar proyectos de software, Julia y machine learning
+          de forma simple y sobria.
+        </p>
+      </section>
+
+      <section id="proyectos" class="section">
+        <h2>Proyectos</h2>
+        <div class="projects-grid">
+          {
+            projects.map((project) => (
+              <article class="project-card">
+                <h3>{project.title}</h3>
+                <p class="stack">{project.stack}</p>
+                <p>{project.summary}</p>
+                <span class="status">{project.status}</span>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="contacto" class="section">
+        <h2>Contacto</h2>
+        <p>Si quieres colaborar o conocer más detalles de mi trabajo:</p>
+        <ul class="contact-list">
+          <li><a href="mailto:juan@example.com">juan@example.com</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
